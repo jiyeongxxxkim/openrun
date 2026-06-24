@@ -1,0 +1,19 @@
+# Gradle / build
+backend/.gradle/
+backend/build/
+!backend/gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Secrets / local env
+backend/src/main/resources/application-secret.yml
+*.env
+
+# 설계문서 — 로컬 보관만, 레포 미포함
+doc/

@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: openrun
+  profiles:
+    default: local
+
+# 관측성 — Prometheus 메트릭/헬스 노출 (docs/openrun_project.md §8.6)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: openrun
