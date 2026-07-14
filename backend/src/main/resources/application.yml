@@ -4,6 +4,12 @@ spring:
   profiles:
     default: local
 
+app:
+  jwt:
+    secret: ${JWT_SECRET:openrun-local-dev-secret-change-in-prod-0123456789}
+    access-exp-min: 30
+    refresh-exp-days: 7
+
 # 관측성 — Prometheus 메트릭/헬스 노출 (docs/openrun_project.md §8.6)
 management:
   endpoints:
