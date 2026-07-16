@@ -26,6 +26,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/stores/**").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/stores").hasRole("PARTNER")
+                        .requestMatchers(HttpMethod.PUT, "/api/stores/**").hasRole("PARTNER")
+                        .requestMatchers(HttpMethod.DELETE, "/api/stores/**").hasRole("PARTNER")
                         .requestMatchers("/actuator/**").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated())
