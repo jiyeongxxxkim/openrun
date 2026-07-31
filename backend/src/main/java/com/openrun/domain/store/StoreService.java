@@ -5,6 +5,8 @@ import com.openrun.domain.member.MemberRepository;
 import com.openrun.global.error.ErrorCode;
 import com.openrun.global.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,12 +33,14 @@ public class StoreService {
         return storeRepository.save(store).getId();
     }
 
+    @CacheEvict(value = "storeDetail", key = "#storeId")
     @Transactional
     public void update(Long memberId, Long storeId, StoreRequest req) {
         // save() 호출 없음 → dirty checking으로 UPDATE 발행
         getOwned(storeId, memberId).update(req.name(), req.description(), req.address(), req.category());
     }
 
+    @CacheEvict(value = "storeDetail", key = "#storeId")
     @Transactional
     public void softDelete(Long memberId, Long storeId) {
         getOwned(storeId, memberId).softDelete();
@@ -49,6 +53,7 @@ public class StoreService {
                 .toList();
     }
 
+    @Cacheable(value = "storeDetail", key = "#storeId")
     @Transactional(readOnly = true)
     public StoreResponse detail(Long storeId) {
         Store s = storeRepository.findById(storeId)
